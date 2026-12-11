@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
+    paths:
+      - "app/**"
+      - "Dockerfile"
+      - "Dockerfile.arm64"
+      - "requirements.txt"
+      - ".dockerignore"
   workflow_dispatch:
 
 concurrency:
