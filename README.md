@@ -62,7 +62,14 @@ Reelix 是一个跑在自己 NAS 上的短视频播放器。它不搬动文件�
 
 ## 部署
 
-镜像 `lhncwjbb/reelix:latest`，同时提供 `amd64` 与 `arm64`。下面两种方式二选一，部署效果相同。
+镜像同时发布在 Docker Hub 和 GitHub 容器仓库（GHCR），两边是同一份双架构镜像，拉哪个都行：
+
+| 来源 | 镜像地址 |
+|---|---|
+| Docker Hub | `lhncwjbb/reelix:latest` |
+| GitHub 容器仓库（GHCR） | `ghcr.io/lhncwjbb/reelix:latest` |
+
+两个地址都同时提供 `amd64` 与 `arm64`，不需要登录即可拉取。下面两种方式二选一，部署效果相同；想用 GHCR 的，把命令和 YAML 里的镜像地址整体换成 `ghcr.io/lhncwjbb/reelix:latest` 即可，版本号标签同理，写成 `ghcr.io/lhncwjbb/reelix:1.0.0`。
 
 ### 方式一：命令行拉取运行
 
@@ -72,6 +79,7 @@ Reelix 是一个跑在自己 NAS 上的短视频播放器。它不搬动文件�
 
 ```bash
 docker pull lhncwjbb/reelix:latest
+# 或者从 GitHub 容器仓库拉取：docker pull ghcr.io/lhncwjbb/reelix:latest
 
 docker run -d \
   --name reelix \
@@ -180,15 +188,16 @@ volumes:
 
 ## 双架构
 
-| 架构 | 典型设备 | 镜像标签 |
-|---|---|---|
-| `linux/amd64` | x86 NAS、迷你主机、PC 服务器 | `lhncwjbb/reelix:1.0.0-amd64` |
-| `linux/arm64` | ARM NAS、树莓派、ARM 云主机 | `lhncwjbb/reelix:1.0.0-arm64` |
+| 架构 | 典型设备 |
+|---|---|
+| `linux/amd64` | x86 NAS、迷你主机、PC 服务器 |
+| `linux/arm64` | ARM NAS、树莓派、ARM 云主机 |
 
-多架构清单直接拉取即可，Docker 自动匹配宿主机：
+`latest` 与 `1.0.0` 都是多架构清单，Docker 拉取时按宿主机架构自动选择，不用手动指定。Docker Hub 与 GHCR 两个仓库内容完全一致：
 
 ```bash
 docker pull lhncwjbb/reelix:latest
+docker pull ghcr.io/lhncwjbb/reelix:latest
 ```
 
 本地自行构建：
