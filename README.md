@@ -32,7 +32,6 @@ NAS 自托管短视频播放器。网页端与安卓客户端共用一套后端�
 ├── android/                安卓客户端源码（Kotlin）
 ├── releases/
 │   └── Reelix-1.0.0.apk    安卓客户端安装包
-├── docs/                   多架构构建说明
 ├── scripts/
 │   ├── build.sh            多架构构建脚本
 │   └── build-arm64.sh      arm64 专用构建脚本
@@ -185,7 +184,7 @@ docker buildx bake -f docker-bake.hcl multi
 ./scripts/build-arm64.sh                # arm64 专用入口，输出本地镜像
 ```
 
-构建前置、QEMU 配置、归档标签与排错见 [docs/多架构构建.md](docs/多架构构建.md)。
+构建前置、QEMU 配置、归档标签与排错，参考 `scripts/` 下构建脚本与 `docker-bake.hcl`。
 
 ## 安卓客户端
 
