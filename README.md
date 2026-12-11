@@ -32,7 +32,7 @@ NAS 自托管短视频播放器。网页端与安卓客户端共用一套后端�
 ├── android/                安卓客户端源码（Kotlin）
 ├── releases/
 │   └── Reelix-1.0.0.apk    安卓客户端安装包
-├── docs/                   截图与多架构构建说明
+├── docs/                   多架构构建说明
 ├── scripts/
 │   ├── build.sh            多架构构建脚本
 │   └── build-arm64.sh      arm64 专用构建脚本
