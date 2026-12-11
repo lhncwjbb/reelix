@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>Reelix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css?v=101">
+</head>
+<body data-theme="dark">
+
+<div id="stage" class="stage">
+  <div id="deck" class="deck">
+    <div id="dim"></div>
+  </div>
+
+  <div id="rail">
+    <button class="rail-btn hidden" id="btnRotate" aria-label="旋转">
+      <svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.4"/><path d="M9.5 5.6h5"/></svg>
+      <em>旋转</em>
+    </button>
+    <button class="rail-btn" id="btnFav" aria-label="收藏">
+      <svg viewBox="0 0 24 24"><path d="M12 20.3l-1.4-1.3C5.4 14.4 2 11.3 2 7.6 2 4.9 4.1 3 6.7 3c1.6 0 3.1.8 4 2 1-1.2 2.5-2 4-2C17.9 3 20 4.9 20 7.6c0 3.7-3.4 6.8-8.6 11.4z"/></svg>
+      <em id="favLabel">收藏</em>
+    </button>
+    <button class="rail-btn" id="btnRefresh" aria-label="刷新">
+      <svg viewBox="0 0 24 24"><path d="M20.2 12a8.2 8.2 0 11-2.4-5.8"/><path d="M20.2 4.6v4.8h-4.8"/></svg>
+      <em>刷新</em>
+    </button>
+    <button class="rail-btn" id="btnMute" aria-label="音量">
+      <svg viewBox="0 0 24 24" class="vol-ico">
+        <path class="spk" d="M11.2 4.6 6.9 8.2H3.9a1.2 1.2 0 00-1.2 1.2v5.2a1.2 1.2 0 001.2 1.2h3l4.3 3.6z"/>
+        <path class="vol-1" d="M14.6 9.6a3.8 3.8 0 010 4.8"/>
+        <path class="vol-2" d="M17.3 7a7.6 7.6 0 010 10"/>
+        <path class="vol-3" d="M20 4.6a11.4 11.4 0 010 14.8"/>
+        <path class="vol-x" d="M15.4 9.6l4.4 4.8M19.8 9.6l-4.4 4.8"/>
+      </svg>
+      <em id="muteLabel">音量</em>
+    </button>
+    <button class="rail-btn" id="btnSearch" aria-label="搜索">
+      <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="M20 20l-4.1-4.1"/></svg>
+      <em>搜索</em>
+    </button>
+    <div class="rail-end">
+    <div id="railMore" class="rail-more">
+      <button class="rail-btn" id="btnShare" aria-label="分享">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4M12 4L8 8M12 4l4 4"/><path d="M5 14v4.5A1.5 1.5 0 006.5 20h11A1.5 1.5 0 0019 18.5V14"/></svg>
+        <em>分享</em>
+      </button>
+      <button class="rail-btn" id="btnSpeed" aria-label="倍速">
+        <strong id="speedLabel">1x</strong>
+        <em>倍速</em>
+      </button>
+      <button class="rail-btn" id="btnFit" aria-label="画面填充">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <em id="fitLabel">适应</em>
+      </button>
+    </div>
+    <button class="rail-btn" id="btnMore" aria-label="更多">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="5.4" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="18.6" r="1.5" fill="currentColor"/></svg>
+      <em>更多</em>
+    </button>
+    </div>
+  </div>
+
+  <div id="meta">
+    <div class="meta-line">
+      <span id="metaDate" class="meta-date"></span>
+      <span id="tcTag" class="tc-tag hidden"></span>
+    </div>
+    <h1 id="metaTitle"></h1>
+  </div>
+
+  <div id="bar"><div id="barFill"></div></div>
+  <div id="pulse" class="pulse"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+  <div id="gtip" class="gtip"></div>
+  <div id="hint" class="hint">上下滑切换视频 · 左右滑调进度 · 左上角调亮度 · 右上角调音量</div>
+
+  <div id="gridWrap" class="grid-wrap hidden">
+    <div class="grid-head">
+      <b id="gridTitle">推荐</b>
+      <span id="gridCount" class="dim"></span>
+      <button id="gridRefresh" class="grid-refresh" aria-label="刷新">
+        <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+        <span>刷新</span>
+      </button>
+    </div>
+    <div id="gridView" class="grid"></div>
+  </div>
+
+  <div id="empty" class="empty hidden">
+    <div class="empty-mark"></div>
+    <p id="emptyText">这里还没有视频</p>
+    <button class="ghost" id="emptyRescan">重新扫描目录</button>
+  </div>
+</div>
+
+<section id="mine" class="mine hidden">
+  <div class="mine-inner">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="brand-logo">
+          <svg viewBox="0 0 32 32"><path d="M11 8.5l14 7.5-14 7.5z"/></svg>
+        </div>
+        <div class="brand-txt">
+          <div class="brand-name">Reelix</div>
+          <div class="brand-tag">NAS短视频播放器</div>
+        </div>
+      </div>
+      <div class="brand-sub">
+        <span class="brand-ver" id="brandVer">v1.0.0</span>
+        <span class="brand-author">作者：lhncwjbb</span>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">外观</div>
+      <div class="field">
+        <label class="field-label">主题</label>
+        <div class="seg" id="segTheme">
+          <button data-v="dark">深色</button>
+          <button data-v="light">浅色</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">播放</div>
+      <div class="field">
+        <label class="field-label">画面填充</label>
+        <div class="seg" id="segFit">
+          <button data-v="contain">适应全片</button>
+          <button data-v="cover">铺满画面</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label">默认倍速</label>
+        <div class="seg small" id="segSpeed">
+          <button data-v="0.5">0.5x</button><button data-v="1">1x</button>
+          <button data-v="1.25">1.25x</button><button data-v="1.5">1.5x</button><button data-v="2">2x</button>
+        </div>
+      </div>
+      <label class="switch-row"><span>启动时静音<em>避免公共场合突然出声</em></span><input type="checkbox" id="cbMute"><i></i></label>
+      <label class="switch-row"><span>单条循环<em>播完停在本条而不是下一条</em></span><input type="checkbox" id="cbLoop"><i></i></label>
+      <label class="switch-row"><span>自动转码兜底<em>仅浏览器无法直接播放时触发，默认关闭</em></span><input type="checkbox" id="cbTranscode"><i></i></label>
+    </div>
+
+    <div class="group">
+      <div class="group-title">内容</div>
+      <div class="field">
+        <label class="field-label">视频目录</label>
+        <select id="selFolder" class="select"></select>
+      </div>
+      <div class="field">
+        <label class="field-label">缩略图 <span class="field-tip" id="thumbTip">读取中…</span></label>
+        <div class="progress-line"><div id="thumbBar"></div></div>
+        <div class="btn-row">
+          <button class="ghost" id="btnRebuildThumb">重建缩略图</button>
+          <button class="ghost" id="btnRescan">重新扫描媒体</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">账号</div>
+      <p class="account-line">当前账号 <b id="mineUser">admin</b> · 关闭页面即退出</p>
+      <form id="pwdForm" class="pwd-form" autocomplete="off">
+        <input id="pwdOld" type="password" placeholder="当前密码" required>
+        <input id="accName" type="text" placeholder="新账号（留空不改）" autocomplete="off">
+        <input id="pwdNew" type="password" placeholder="新密码（留空不改，至少 6 位）" autocomplete="new-password">
+        <button class="primary" type="submit">保存</button>
+      </form>
+    </div>
+
+    <div class="group">
+      <div class="group-title">数据</div>
+      <div class="btn-row">
+        <button class="ghost" id="btnExport">导出收藏清单</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-title">登录</div>
+      <div class="btn-row">
+        <button class="ghost danger" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav id="tabbar">
+  <button class="tab active" data-tab="home">
+    <svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></svg>
+    <span>首页</span>
+  </button>
+  <button class="tab" data-tab="fav">
+    <svg viewBox="0 0 24 24"><path d="M12 20.3l-1.4-1.3C5.4 14.4 2 11.3 2 7.6 2 4.9 4.1 3 6.7 3c1.6 0 3.1.8 4 2 1-1.2 2.5-2 4-2C17.9 3 20 4.9 20 7.6c0 3.7-3.4 6.8-8.6 11.4z"/></svg>
+    <span>收藏</span>
+  </button>
+  <button class="tab" data-tab="mine">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.6 3.7-6 7.5-6s6.9 2.4 7.5 6"/></svg>
+    <span>我的</span>
+  </button>
+</nav>
+
+<div id="search" class="search-screen hidden">
+  <div class="search-head">
+    <input id="searchInput" type="search" placeholder="搜索片名或目录" autocomplete="off" enterkeyhint="search">
+    <button id="searchClose" class="text-btn">取消</button>
+  </div>
+  <div id="searchGrid" class="grid search-grid"></div>
+  <div id="searchEmpty" class="search-empty hidden"><p>没有找到内容</p></div>
+</div>
+
+<div id="login" class="login hidden">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="brand-logo big">
+        <svg viewBox="0 0 32 32"><path d="M11 8.5l14 7.5-14 7.5z"/></svg>
+      </div>
+      <span>Reelix</span>
+    </div>
+    <p class="login-sub">NAS 短视频播放器</p>
+    <form id="loginForm" autocomplete="off">
+      <input id="loginUser" type="text" placeholder="管理员账号" autocomplete="username" value="admin" required>
+      <input id="loginPwd" type="password" placeholder="管理员密码" autocomplete="current-password" required>
+      <button type="submit" class="primary">进入</button>
+    </form>
+    <p id="loginErr" class="err"></p>
+    <p id="loginHint" class="hint2 hidden">默认账号 <code>admin</code>，初始密码 <code>reelix</code>，登录后请在「我的」里修改</p>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/app.js?v=101"></script>
+</body>
+</html>

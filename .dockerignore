@@ -1,0 +1,13 @@
+data/
+.env
+.git/
+.github/
+__pycache__/
+*.pyc
+*.md
+android/
+releases/
+docs/
+scripts/
+dist/
+docker-bake.hcl

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFF6F7F9</color>
+    <color name="dim">#FF989EA6</color>
+    <color name="accent">#FFFF2D55</color>
+    <color name="card_dark">#FF151518</color>
+    <color name="panel_dark">#FF0B0B0D</color>
+    <color name="panel_light">#FFF4F5F7</color>
+    <color name="card_light">#FFFFFFFF</color>
+    <color name="text_light">#FF141518</color>
+    <color name="dim_light">#FF7A8089</color>
+    <color name="ic_bg">#FF000000</color>
+</resources>
